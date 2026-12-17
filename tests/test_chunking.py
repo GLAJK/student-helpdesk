@@ -30,3 +30,8 @@ def test_cleaning_arabic_and_invisible_characters():
 def test_broken_arabic_is_detected():
     assert looks_broken("ا ل خ د م ا ت " * 10)
     assert not looks_broken("الخدمات متاحة يوميا " * 10)
+
+
+def test_cleaning_removes_control_and_invisible_characters_but_keeps_layout():
+    dirty = "a\x07b\x7fc\u00add\u200be\ufeff\tf\r\ng\n\nh\x0bi\x0cj"
+    assert clean_text(dirty) == "abcde f\ng\n\nhij"
