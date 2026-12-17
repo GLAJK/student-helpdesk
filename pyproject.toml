@@ -33,7 +33,7 @@ Changelog = "https://github.com/YOUR-USER/student-helpdesk/blob/main/CHANGELOG.m
 student-helpdesk = "student_helpdesk.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.11.0,<0.12.0"]
+requires = ["uv_build>=0.11.0,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
