@@ -1,0 +1,62 @@
+[project]
+name = "student-helpdesk"
+version = "0.4.0"
+description = "Answer Delta University students' questions from the university's own documents, over an HTTP API or the command line."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Mohamed Allam", email = "233957208+GLAJK@users.noreply.github.com" }
+]
+keywords = ["llm", "rag", "fastapi", "openai", "document-ingestion", "chunking", "helpdesk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.115",
+    "openai>=1.50",
+    "pydantic-settings>=2.5",
+    "pymupdf>=1.24",
+    "structlog>=24.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/YOUR-USER/student-helpdesk"
+Issues = "https://github.com/YOUR-USER/student-helpdesk/issues"
+Changelog = "https://github.com/YOUR-USER/student-helpdesk/blob/main/CHANGELOG.md"
+
+[project.scripts]
+student-helpdesk = "student_helpdesk.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.fastapi]
+entrypoint = "student_helpdesk.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "experiments", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/student_helpdesk/api/**" = ["B008"]  # FastAPI's Depends()/File() in defaults is the framework's pattern
+"tests/**" = ["RUF001"]  # the tests contain Arabic text on purpose

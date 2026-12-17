@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables and secrets: NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Uploaded files and the index of them
+data/uploads/
+
+# Results of experiments you run yourself
+experiments/output/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*Zone.Identifier
+*.log
