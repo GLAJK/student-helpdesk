@@ -3,19 +3,29 @@
 import re
 import unicodedata
 
-INVISIBLE = re.compile(
-    "[\u00ad\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]"
-)  # zero-width, direction marks, BOM
-CONTROL = re.compile(
-    "[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]"
-)  # control characters, except new line and tab
+# Characters we delete outright, listed as code points (no regex ranges to get wrong)
+_INVISIBLE = [
+    0x00AD,  # soft hyphen
+    *range(0x200B, 0x2010),  # zero-width characters and left/right direction marks
+    *range(0x202A, 0x202F),  # embedding and override direction controls
+    *range(0x2066, 0x206A),  # isolate direction controls
+    0xFEFF,  # byte order mark
+]
+_CONTROL = [
+    *range(0x00, 0x09),  # control characters, except tab (09), new line (0A) and return (0D)
+    0x0B,
+    0x0C,
+    *range(0x0E, 0x20),
+    0x7F,
+]
+REMOVE = dict.fromkeys([*_INVISIBLE, *_CONTROL])  # {code point: None} is what str.translate wants
 TATWEEL = "\u0640"  # the Arabic stretching line: كـــشف means the same as كشف
 ARABIC_WORD = re.compile(r"[\u0600-\u06ff]+")
 
 
 def clean_text(text: str) -> str:
     text = unicodedata.normalize("NFKC", text)  # Arabic presentation forms become normal letters
-    text = CONTROL.sub("", INVISIBLE.sub("", text)).replace(TATWEEL, "")
+    text = text.translate(REMOVE).replace(TATWEEL, "")
     text = text.replace("\r\n", "\n").replace("\t", " ").replace("\u00a0", " ")
     lines = [re.sub(r" {2,}", " ", line).strip() for line in text.split("\n")]
     return re.sub(
