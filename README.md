@@ -192,7 +192,7 @@ src/student_helpdesk/
   cli.py         the student-helpdesk command
   main.py        `app`, for `fastapi dev` and `student-helpdesk serve`
 experiments/     S1: four attempts that show where a bare LLM fails
-docs/            RFC.md, S1_findings.md, CHECKLIST.md
+docs/            RFC.md
 data/handbook/   the sample documents
 tests/           pytest suite (no key, no network)
 scripts/         regenerates the sample PDF
