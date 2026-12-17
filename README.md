@@ -7,6 +7,7 @@
 An LLM on its own invents deadlines and fees. This service puts your documents in front of it, tells it to say "I don't have this information" when they don't contain the answer, and takes those documents in safely.
 
 [![CI](https://github.com/GLAJK/student-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/GLAJK/student-helpdesk/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/GLAJK/student-helpdesk)](https://github.com/GLAJK/student-helpdesk/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](#requirements)
 [![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)](#usage)
