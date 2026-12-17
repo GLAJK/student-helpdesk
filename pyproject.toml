@@ -1,6 +1,6 @@
 [project]
 name = "student-helpdesk"
-version = "0.4.0"
+version = "1.0.0"
 description = "Answer Delta University students' questions from the university's own documents, over an HTTP API or the command line."
 readme = "README.md"
 license = "MIT"

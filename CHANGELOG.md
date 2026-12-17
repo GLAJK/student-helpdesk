@@ -6,6 +6,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
+
+First stable release. The HTTP API, the `student-helpdesk` command and the document-intake rules are now considered stable: changes that break them will bump the major version.
+
+### Changed
+
+- Local development and CI now run on Python 3.14 (`requires-python` stays `>=3.12`).
+- Updated GitHub Actions to `actions/checkout@v7` and `astral-sh/setup-uv@v7`.
+- Widened the `uv_build` requirement to `>=0.11.0,<0.14.0`.
+
+### Fixed
+
+- Invalid YAML in the CI workflow and the feature request template (an unquoted `: ` in a text value).
+
 ## [0.4.0] - 2026-12-17
 
 First complete version, covering sessions S1 to S4.

@@ -8,7 +8,7 @@ An LLM on its own invents deadlines and fees. This service puts your documents i
 
 [![CI](https://github.com/GLAJK/student-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/GLAJK/student-helpdesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](#requirements)
+[![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](#requirements)
 [![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)](#usage)
 
 [Quick start](#quick-start) · [Usage](#usage) · [API contract](#api-contract) · [Documents](#documents) · [Troubleshooting](#troubleshooting) · [Changelog](CHANGELOG.md)
